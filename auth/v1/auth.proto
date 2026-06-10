@@ -8,6 +8,7 @@ option go_package = "github.com/HackMateGolang/proto-contracts/auth/v1;authpb";
 
 service AuthService {
     rpc CreateUser (CreateUserRequest) returns (CreateUserResponse);  
+    rpc LoginUser (LoginUserRequest) returns (LoginUserResponse);
     rpc GetUser (GetUserRequest) returns (GetUserResponse);
     rpc PatchUser (PatchUserRequest) returns (PatchUserResponse);
     rpc PutUser (PutUserRequest) returns (PutUserResponse);
@@ -20,6 +21,16 @@ message CreateUserRequest {
     string password = 3; 
 }
 message CreateUserResponse {
+    string token = 1;
+}
+
+message LoginUserRequest {
+    string login = 1;
+    string email = 2;
+    string password = 3;
+}
+
+message LoginUserResponse {
     string token = 1;
 }
 
